@@ -721,6 +721,7 @@ main{
   display:none;
   color:#ffb9a9;
   font-size:12px;
+  line-height:1.6;
   margin:10px 0;
 }
 
@@ -1142,7 +1143,7 @@ main{
         alt="QR code for the displayed USDT TRC20 wallet address"
       >
 
-      <div class="qr-error" id="qrError">
+      <div class="qr-error" id="qrError" role="status">
         QR code could not be loaded. Please use the copy-address option.
       </div>
 
@@ -1389,39 +1390,68 @@ const walletAddress = document.getElementById('walletAddress');
 const copyWallet = document.getElementById('copyWallet');
 const qrError = document.getElementById('qrError');
 
-/* Generate QR code from the exact wallet address */
+let qrProvider = 0;
+
+/*
+  Both QR services encode the exact same payment address.
+  The second service is used automatically if the first fails.
+*/
 
 function generateWalletQR(){
 
-  const qrURL =
+  const encodedAddress = encodeURIComponent(paymentAddress);
+
+  const qrProviders = [
     'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='
-    + encodeURIComponent(paymentAddress);
+      + encodedAddress,
 
-  walletQR.src = qrURL;
+    'https://quickchart.io/qr?size=300&text='
+      + encodedAddress
+  ];
 
-}
-
-walletQR.addEventListener('error',function(){
-
-  qrError.style.display = 'block';
-  walletQR.style.display = 'none';
-
-});
-
-walletQR.addEventListener('load',function(){
+  qrProvider = 0;
 
   qrError.style.display = 'none';
   walletQR.style.display = 'block';
 
-});
+  walletQR.onerror = function(){
 
-/* Display wallet address */
+    qrProvider++;
+
+    if(qrProvider < qrProviders.length){
+
+      walletQR.src = qrProviders[qrProvider];
+
+    } else {
+
+      walletQR.style.display = 'none';
+      qrError.style.display = 'block';
+
+    }
+
+  };
+
+  walletQR.onload = function(){
+
+    qrError.style.display = 'none';
+    walletQR.style.display = 'block';
+
+  };
+
+  walletQR.src = qrProviders[qrProvider];
+
+}
+
+/* DISPLAY EXACT PAYMENT ADDRESS */
 
 walletAddress.textContent = paymentAddress;
 
-/* Copy wallet address */
+
+/* COPY PAYMENT ADDRESS */
 
 copyWallet.addEventListener('click',async function(){
+
+  const originalText = 'Copy Payment Address';
 
   try {
 
@@ -1462,7 +1492,7 @@ copyWallet.addEventListener('click',async function(){
 
   setTimeout(function(){
 
-    copyWallet.textContent = 'Copy Payment Address';
+    copyWallet.textContent = originalText;
 
   },2500);
 
