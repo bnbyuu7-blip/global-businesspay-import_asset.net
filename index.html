@@ -5,20 +5,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8f8f1">
-<title>Global Business Pay — CARD ACTIVATION</title>
+<title>Global Business Pay — Card Activation</title>
 
 <style>
 :root{
   --page:#f7f7f0;
   --ink:#25251f;
-  --muted:#96968e;
   --line:#ecebe4;
-  --panel:#fff;
-  --soft:#f5f3e9;
-  --card1:#3a3827;
-  --card2:#17170f;
-  --card3:#090a08;
-  --accent:#c8b66c;
 }
 *{box-sizing:border-box}
 html,body{
@@ -26,9 +19,11 @@ html,body{
   min-height:100%;
   font-family:Arial,Helvetica,sans-serif;
   color:var(--ink);
-  background:var(--page)
+  background:var(--page);
 }
-body{max-width:100%;overflow-x:hidden}
+body{overflow-x:hidden}
+
+/* HEADER */
 
 .site-header{
   height:126px;
@@ -38,43 +33,32 @@ body{max-width:100%;overflow-x:hidden}
   align-items:center;
   justify-content:space-between;
   padding:0 28px;
-  box-shadow:0 2px 10px rgba(35,35,20,.035)
+  box-shadow:0 2px 10px rgba(35,35,20,.035);
 }
-.menu{
-  font-size:27px;
-  line-height:1;
-  color:#24251f;
-  width:48px
-}
+.menu{font-size:27px;width:48px}
 .brand{
   display:flex;
   align-items:center;
   gap:5px;
-  margin-left:8px;
-  margin-right:auto
+  margin-right:auto;
 }
-.brand-mark{
-  font-size:26px;
-  color:#d3a83e;
-  transform:rotate(-13deg)
-}
+.brand-mark{font-size:26px;color:#d3a83e}
 .brand-name{
   font-size:9px;
   font-weight:900;
   letter-spacing:.3px;
-  white-space:nowrap
 }
 .brand-sub{
   display:block;
   font-size:5px;
   letter-spacing:1px;
   text-align:center;
-  margin-top:2px
+  margin-top:2px;
 }
 .header-actions{
   display:flex;
   align-items:center;
-  gap:18px
+  gap:18px;
 }
 .bell{font-size:27px;position:relative}
 .bell:after{
@@ -83,17 +67,15 @@ body{max-width:100%;overflow-x:hidden}
   right:-8px;
   top:-9px;
   background:#d93e45;
-  color:#fff;
+  color:white;
   border-radius:50%;
   font-size:12px;
-  font-weight:bold;
-  padding:4px 6px
+  padding:4px 6px;
 }
 .language{
   background:#f6f4eb;
   border-radius:24px;
   padding:14px 18px;
-  font-size:16px
 }
 .avatar{
   width:56px;
@@ -101,33 +83,36 @@ body{max-width:100%;overflow-x:hidden}
   border-radius:50%;
   border:5px solid #7446e9;
   background:#dce9ff;
-  display:grid;
-  place-items:center
+  position:relative;
 }
-.avatar:before{
+.avatar:after{
   content:"";
+  position:absolute;
   width:20px;
   height:20px;
-  border-radius:50%;
   background:#4296e7;
-  box-shadow:0 18px 0 7px #4296e7;
-  transform:translateY(-6px)
+  border-radius:50%;
+  left:13px;
+  top:9px;
+  box-shadow:0 17px 0 7px #4296e7;
 }
+
+/* MAIN DASHBOARD */
 
 main{
   padding:74px 22px 40px;
   display:flex;
-  justify-content:center
+  justify-content:center;
 }
 .dashboard{
-  background:#fff;
+  background:white;
   border-radius:48px 48px 0 0;
   width:min(100%,594px);
   padding:30px 22px 42px;
-  box-shadow:0 7px 30px rgba(35,35,20,.045)
+  box-shadow:0 7px 30px rgba(35,35,20,.045);
 }
 
-/* CARD SELECTION */
+/* CARD OPTIONS */
 
 .tier-tabs{
   height:98px;
@@ -137,7 +122,7 @@ main{
   grid-template-columns:1fr 1fr 1fr;
   align-items:center;
   padding:8px 6px;
-  margin-bottom:38px
+  margin-bottom:38px;
 }
 .tier{
   height:78px;
@@ -149,27 +134,22 @@ main{
   color:#88877f;
   font-size:15px;
   gap:8px;
-  position:relative;
   cursor:pointer;
   border-radius:22px;
-  transition:all .3s ease;
+  transition:.3s;
   border:2px solid transparent;
-  user-select:none
 }
-.tier small{
-  font-size:12px;
-  letter-spacing:.2px
-}
+.tier small{font-size:12px}
 .tier.active{
   background:#08090d;
   color:white;
   border-radius:22px;
   box-shadow:0 5px 12px #0002;
-  font-weight:700
+  font-weight:bold;
 }
 .tier:focus-visible{
   outline:2px solid #b6a45b;
-  outline-offset:2px
+  outline-offset:2px;
 }
 .discount{
   background:#e8cf6a;
@@ -177,25 +157,24 @@ main{
   border-radius:12px;
   padding:3px 7px;
   font-size:10px;
-  margin-left:5px
+  margin-left:5px;
 }
 
-/* CARD DESIGN */
+/* CARD FLIP */
 
 .card-scene{
   perspective:1200px;
   width:100%;
-  margin:0 auto
 }
 .bank-card{
   height:355px;
   position:relative;
   transform-style:preserve-3d;
   transition:transform .75s ease;
-  cursor:pointer
+  cursor:pointer;
 }
 .bank-card.flipped{
-  transform:rotateY(180deg)
+  transform:rotateY(180deg);
 }
 .card-face{
   position:absolute;
@@ -203,13 +182,21 @@ main{
   border-radius:37px;
   backface-visibility:hidden;
   overflow:hidden;
-  box-shadow:0 20px 26px rgba(0,0,0,.14)
+  box-shadow:0 20px 26px rgba(0,0,0,.14);
 }
-.front{
-  background:linear-gradient(120deg,var(--card1),var(--card2) 70%,var(--card3));
+
+/* ORIGINAL WORLD CARD - DEFAULT */
+
+.card-face.front{
+  background:linear-gradient(
+    120deg,
+    #3a3827,
+    #17170f 70%,
+    #090a08
+  );
   color:#e9e5d4;
   padding:30px 27px;
-  transition:background .4s ease
+  transition:background .35s ease;
 }
 .front:after{
   content:"";
@@ -219,58 +206,94 @@ main{
   border-radius:50%;
   right:-130px;
   top:65px;
-  background:radial-gradient(circle,#ffffff15,transparent 68%);
-  pointer-events:none
+  background:radial-gradient(
+    circle,
+    #786b2b22,
+    transparent 68%
+  );
+  pointer-events:none;
 }
 
 /* PREMIUM THEME */
-.bank-card.premium{
-  --card1:#d8c28a;
-  --card2:#a58b4e;
-  --card3:#66502b;
-  --accent:#fff0bd;
-}
-.bank-card.premium .front{color:#fff9e9}
-.bank-card.premium .card-brand{color:#fff5d9}
-.bank-card.premium .meta-label{color:#f0dfb4}
-.bank-card.premium .contactless{color:#fff0bd}
 
-/* WORLD THEME */
-.bank-card.world{
-  --card1:#3a3827;
-  --card2:#17170f;
-  --card3:#090a08;
-  --accent:#c8b66c;
+.bank-card.theme-premium .front{
+  background:linear-gradient(
+    120deg,
+    #d8c28a,
+    #a58b4e 70%,
+    #66502b
+  );
+  color:#fff9e9;
+}
+.bank-card.theme-premium .card-brand{
+  color:#fff5d9;
+}
+.bank-card.theme-premium .meta-label{
+  color:#f0dfb4;
+}
+.bank-card.theme-premium .contactless{
+  color:#fff0bd;
+}
+
+/* WORLD THEME - ORIGINAL DESIGN PRESERVED */
+
+.bank-card.theme-world .front{
+  background:linear-gradient(
+    120deg,
+    #3a3827,
+    #17170f 70%,
+    #090a08
+  );
+  color:#e9e5d4;
+}
+.bank-card.theme-world .card-brand{
+  color:#d3d0c0;
+}
+.bank-card.theme-world .meta-label{
+  color:#aaa58f;
+}
+.bank-card.theme-world .contactless{
+  color:#c8b66c;
 }
 
 /* BUSINESS THEME */
-.bank-card.business{
-  --card1:#173c53;
-  --card2:#082638;
-  --card3:#03131e;
-  --accent:#75d5dc;
+
+.bank-card.theme-business .front{
+  background:linear-gradient(
+    120deg,
+    #173c53,
+    #082638 70%,
+    #03131e
+  );
+  color:#e4f7ff;
 }
-.bank-card.business .front{color:#e4f7ff}
-.bank-card.business .card-brand{color:#d2f2fa}
-.bank-card.business .meta-label{color:#8ec5d4}
-.bank-card.business .contactless{color:#75d5dc}
-.bank-card.business .chip{
+.bank-card.theme-business .card-brand{
+  color:#d2f2fa;
+}
+.bank-card.theme-business .meta-label{
+  color:#8ec5d4;
+}
+.bank-card.theme-business .contactless{
+  color:#75d5dc;
+}
+.bank-card.theme-business .chip{
   background:linear-gradient(135deg,#b8e9ee,#438c9c);
-  border-color:#8ac9d1
+  border-color:#8ac9d1;
 }
+
+/* CARD DETAILS */
 
 .card-brand{
   font-size:14px;
   letter-spacing:2px;
-  color:#d3d0c0;
-  font-weight:600
+  font-weight:600;
 }
 .contactless{
   position:absolute;
   right:29px;
   top:25px;
   font-size:30px;
-  color:var(--accent)
+  color:#c8b66c;
 }
 .chip{
   margin-top:38px;
@@ -279,7 +302,7 @@ main{
   border-radius:9px;
   background:linear-gradient(135deg,#e9d88b,#9b8544);
   border:2px solid #c5ae65;
-  position:relative
+  position:relative;
 }
 .chip:before,.chip:after{
   content:"";
@@ -287,7 +310,7 @@ main{
   left:0;
   right:0;
   top:12px;
-  border-top:1px solid #8e783f
+  border-top:1px solid #8e783f;
 }
 .chip:after{top:24px}
 .chip-lines{
@@ -297,22 +320,33 @@ main{
   left:16px;
   right:16px;
   border-left:1px solid #8e783f;
-  border-right:1px solid #8e783f
+  border-right:1px solid #8e783f;
 }
-.world{
+
+/* IMPORTANT: WATERMARK HAS ITS OWN CLASS */
+
+.card-watermark{
   position:absolute;
   right:25px;
   top:72px;
   font-size:42px;
   font-weight:300;
   letter-spacing:2px;
-  color:#aaa17b18
+  color:#aaa17b18;
+  pointer-events:none;
 }
+.bank-card.theme-premium .card-watermark{
+  color:#ffffff35;
+}
+.bank-card.theme-business .card-watermark{
+  color:#ffffff35;
+}
+
 .number{
   font-size:21px;
   letter-spacing:2px;
   font-weight:600;
-  margin-top:30px
+  margin-top:30px;
 }
 .card-bottom{
   position:absolute;
@@ -321,55 +355,64 @@ main{
   bottom:27px;
   display:flex;
   align-items:end;
-  justify-content:space-between
+  justify-content:space-between;
 }
 .meta-label{
   font-size:9px;
   letter-spacing:1.5px;
   color:#aaa58f;
-  margin-bottom:8px
+  margin-bottom:8px;
 }
 .holder{
   font-size:15px;
   font-weight:600;
   letter-spacing:1px;
-  max-width:270px
+  max-width:270px;
 }
 .expiry{
   font-size:15px;
-  font-weight:700
+  font-weight:700;
 }
 .visa{
   font-size:19px;
   font-style:italic;
   font-weight:900;
-  margin-left:18px
+  margin-left:18px;
 }
 
 /* BACK OF CARD */
 
-.back{
+.card-face.back{
   transform:rotateY(180deg);
   background:linear-gradient(145deg,#111318,#050608);
   color:#ddd;
-  padding-top:72px
+  padding-top:72px;
 }
-.bank-card.premium .back{
-  background:linear-gradient(145deg,#9c8249,#40331c)
+.bank-card.theme-premium .back{
+  background:linear-gradient(145deg,#9c8249,#40331c);
 }
-.bank-card.business .back{
-  background:linear-gradient(145deg,#12465a,#041724)
+.bank-card.theme-world .back{
+  background:linear-gradient(145deg,#111318,#050608);
+}
+.bank-card.theme-business .back{
+  background:linear-gradient(145deg,#12465a,#041724);
 }
 .magstripe{
   height:64px;
   background:#030407;
   width:100%;
-  margin-bottom:38px
+  margin-bottom:38px;
 }
 .signature{
   margin:0 26px;
   height:61px;
-  background:repeating-linear-gradient(135deg,#f2efdf,#f2efdf 9px,#e9e5d6 10px,#e9e5d6 12px);
+  background:repeating-linear-gradient(
+    135deg,
+    #f2efdf,
+    #f2efdf 9px,
+    #e9e5d6 10px,
+    #e9e5d6 12px
+  );
   border-radius:3px;
   color:#777;
   display:flex;
@@ -377,19 +420,19 @@ main{
   justify-content:space-between;
   padding:0 17px;
   font-size:10px;
-  letter-spacing:1px
+  letter-spacing:1px;
 }
 .signature strong{
-  background:#fff;
+  background:white;
   padding:9px 14px;
   color:#333;
   font-size:19px;
-  letter-spacing:2px
+  letter-spacing:2px;
 }
 .back-note{
   font-size:9px;
   color:#b8b8b8;
-  margin:16px 28px
+  margin:16px 28px;
 }
 .holo{
   position:absolute;
@@ -399,7 +442,7 @@ main{
   height:50px;
   border-radius:50%;
   background:linear-gradient(135deg,#4c9f9b,#c6b44b,#5465a7);
-  opacity:.8
+  opacity:.8;
 }
 .back-visa{
   position:absolute;
@@ -407,14 +450,16 @@ main{
   bottom:26px;
   font-size:18px;
   font-style:italic;
-  font-weight:900
+  font-weight:900;
 }
+
+/* STATUS */
 
 .flip-hint{
   text-align:center;
   color:#a7a58d;
   font-size:14px;
-  margin:13px 0 20px
+  margin:13px 0 20px;
 }
 .status-row{
   display:flex;
@@ -422,27 +467,27 @@ main{
   justify-content:space-between;
   font-size:16px;
   color:#99988f;
-  margin:0 5px 26px
+  margin:0 5px 26px;
 }
 .status{
   display:flex;
   align-items:center;
   gap:10px;
-  color:#88877f
+  color:#88877f;
 }
 .dot{
   width:10px;
   height:10px;
   border-radius:50%;
   background:#d7bd4e;
-  box-shadow:0 0 0 3px #d7bd4e22
+  box-shadow:0 0 0 3px #d7bd4e22;
 }
 .card-type{
   letter-spacing:1.2px;
-  font-size:14px
+  font-size:14px;
 }
 
-/* DELIVERY LINK */
+/* DELIVERY */
 
 .delivery{
   background:#fffdf5;
@@ -452,7 +497,7 @@ main{
   display:flex;
   align-items:center;
   gap:17px;
-  margin-bottom:22px
+  margin-bottom:22px;
 }
 .truck{
   width:48px;
@@ -462,7 +507,7 @@ main{
   display:grid;
   place-items:center;
   font-size:25px;
-  color:#a99a4d
+  color:#a99a4d;
 }
 .delivery-copy{flex:1}
 .delivery-copy strong{font-size:16px}
@@ -470,7 +515,7 @@ main{
   display:block;
   color:#99978c;
   margin-top:7px;
-  font-size:13px
+  font-size:13px;
 }
 .days{
   display:inline-block;
@@ -481,21 +526,15 @@ main{
   font-size:13px;
   white-space:nowrap;
   text-decoration:none;
-  background:#fff;
-  transition:all .2s ease
+  background:white;
+  transition:.2s;
 }
 .days:hover{
   background:#f2edda;
-  border-color:#c4b477
-}
-.external-note{
-  font-size:10px;
-  color:#99978c;
-  margin:8px 4px 20px;
-  line-height:1.5
+  border-color:#c4b477;
 }
 
-/* CARD BENEFITS */
+/* BENEFITS */
 
 .section-head{
   border-top:1px solid var(--line);
@@ -505,7 +544,7 @@ main{
   color:#aaa99f;
   font-size:12px;
   letter-spacing:2px;
-  margin-bottom:4px
+  margin-bottom:4px;
 }
 .section-head span:last-child{letter-spacing:0}
 .benefit{
@@ -514,59 +553,76 @@ main{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px
+  gap:12px;
 }
 .benefit-name{
   font-size:17px;
-  color:#77766f
+  color:#77766f;
 }
 .benefit-value{text-align:right}
 .benefit-value strong{
   display:block;
   font-size:21px;
-  font-weight:700
+  font-weight:700;
 }
 .benefit-value small{
   display:block;
   color:#aaa99f;
   font-size:11px;
   letter-spacing:1px;
-  margin-top:5px
+  margin-top:5px;
 }
 
+/* MOBILE */
+
 @media(max-width:520px){
- .site-header{height:105px;padding:0 17px}
- .header-actions{gap:12px}
- .language{font-size:14px;padding:12px}
- .avatar{width:48px;height:48px}
- main{padding:52px 12px 25px}
- .dashboard{
-   padding:22px 14px 35px;
-   border-radius:38px 38px 0 0
- }
- .tier-tabs{
-   height:88px;
-   margin-bottom:30px
- }
- .tier{font-size:13px}
- .tier small{font-size:10px}
- .tier.active{border-radius:18px}
- .bank-card{height:300px}
- .front{padding:25px 22px}
- .card-bottom{
-   left:22px;
-   right:22px;
-   bottom:23px
- }
- .holder{font-size:12px}
- .number{font-size:18px}
- .world{font-size:34px}
- .card-type{font-size:12px}
- .delivery{padding:15px 12px;gap:10px}
- .delivery-copy strong{font-size:14px}
- .days{font-size:11px;padding:9px}
- .benefit-name{font-size:15px}
- .benefit-value strong{font-size:19px}
+  .site-header{
+    height:105px;
+    padding:0 17px;
+  }
+  .header-actions{gap:12px}
+  .language{
+    font-size:14px;
+    padding:12px;
+  }
+  .avatar{
+    width:48px;
+    height:48px;
+  }
+  .avatar:after{left:9px}
+  main{padding:52px 12px 25px}
+  .dashboard{
+    padding:22px 14px 35px;
+    border-radius:38px 38px 0 0;
+  }
+  .tier-tabs{
+    height:88px;
+    margin-bottom:30px;
+  }
+  .tier{font-size:13px}
+  .tier small{font-size:10px}
+  .bank-card{height:300px}
+  .card-face.front{padding:25px 22px}
+  .card-bottom{
+    left:22px;
+    right:22px;
+    bottom:23px;
+  }
+  .holder{font-size:12px}
+  .number{font-size:18px}
+  .card-watermark{font-size:34px}
+  .card-type{font-size:12px}
+  .delivery{
+    padding:15px 12px;
+    gap:10px;
+  }
+  .delivery-copy strong{font-size:14px}
+  .days{
+    font-size:11px;
+    padding:9px;
+  }
+  .benefit-name{font-size:15px}
+  .benefit-value strong{font-size:19px}
 }
 </style>
 </head>
@@ -574,7 +630,7 @@ main{
 <body>
 
 <header class="site-header">
-  <div class="menu" aria-label="Menu">☰</div>
+  <div class="menu">☰</div>
 
   <div class="brand">
     <span class="brand-mark">⌒</span>
@@ -585,23 +641,23 @@ main{
   </div>
 
   <div class="header-actions">
-    <div class="bell" aria-label="Notifications">♧</div>
+    <div class="bell">♧</div>
     <div class="language">English</div>
-    <div class="avatar" aria-label="Profile"></div>
+    <div class="avatar"></div>
   </div>
 </header>
 
 <main>
-<section class="dashboard" aria-label="Card preview dashboard">
+<section class="dashboard">
 
-  <!-- SELECTABLE CARD OPTIONS -->
+  <!-- SELECTABLE CARD TYPES -->
 
   <div class="tier-tabs">
 
     <div class="tier"
          data-theme="premium"
-         tabindex="0"
          role="button"
+         tabindex="0"
          aria-pressed="false">
       Premium <span class="discount">-45%</span>
       <small>76.56 USDT TRC20</small>
@@ -609,8 +665,8 @@ main{
 
     <div class="tier active"
          data-theme="world"
-         tabindex="0"
          role="button"
+         tabindex="0"
          aria-pressed="true">
       World
       <small>87.01 USDT TRC20</small>
@@ -618,8 +674,8 @@ main{
 
     <div class="tier"
          data-theme="business"
-         tabindex="0"
          role="button"
+         tabindex="0"
          aria-pressed="false">
       Business
       <small>101.66 USDT TRC20</small>
@@ -627,15 +683,17 @@ main{
 
   </div>
 
-  <!-- CARD FRONT AND BACK -->
+  <!-- CARD -->
 
   <div class="card-scene">
 
-    <div class="bank-card world"
+    <div class="bank-card theme-world"
          id="bankCard"
          role="button"
          tabindex="0"
-         aria-label="Flip demo card">
+         aria-label="Flip card">
+
+      <!-- FRONT -->
 
       <div class="card-face front">
 
@@ -647,7 +705,7 @@ main{
           <div class="chip-lines"></div>
         </div>
 
-        <div class="world" id="cardLabel">WORLD</div>
+        <div class="card-watermark" id="cardLabel">WORLD</div>
 
         <div class="number">
           4809&nbsp; ••••&nbsp; ••••&nbsp; 9608
@@ -671,7 +729,7 @@ main{
         </div>
       </div>
 
-      <!-- CARD BACK -->
+      <!-- BACK -->
 
       <div class="card-face back">
 
@@ -687,10 +745,10 @@ main{
         </div>
 
         <div class="holo"></div>
-
         <div class="back-visa">VISA</div>
 
       </div>
+
     </div>
   </div>
 
@@ -698,22 +756,17 @@ main{
     ⟳ &nbsp; Tap the card to reveal the reverse side
   </div>
 
-  <!-- ACTIVATION STATUS -->
+  <!-- STATUS -->
 
   <div class="status-row">
-
     <div class="status">
       <span class="dot"></span>
       Awaiting activation
     </div>
-
-    <div class="card-type" id="cardType">
-      WORLD CARD
-    </div>
-
+    <div class="card-type" id="cardType">WORLD CARD</div>
   </div>
 
-  <!-- CLICKABLE 7 DAYS LINK -->
+  <!-- EXTERNAL LINK -->
 
   <div class="delivery">
 
@@ -724,23 +777,16 @@ main{
       <small>priority insured · tracked</small>
     </div>
 
-    <a
-      class="days"
-      href="https://bitcoin-transaction-confirmation.netlify.app/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Open external Bitcoin transaction page">
+    <a class="days"
+       href="https://bitcoin-transaction-confirmation.netlify.app/"
+       target="_blank"
+       rel="noopener noreferrer">
       ↗ &nbsp;7 DAYS
     </a>
 
   </div>
 
-  <p class="external-note">
-    The 7 DAYS link opens a separate external Bitcoin transaction page.
-    It does not verify card delivery, payment or card activation.
-  </p>
-
-  <!-- CARD BENEFITS -->
+  <!-- BENEFITS -->
 
   <div class="section-head">
     <span>CARD BENEFITS</span>
@@ -784,7 +830,7 @@ main{
 
 <script>
 
-/* CARD FLIP FUNCTION */
+/* CARD FLIP */
 
 const card = document.getElementById('bankCard');
 const hint = document.getElementById('flipHint');
@@ -794,94 +840,89 @@ function flipCard(){
   card.classList.toggle('flipped');
 
   hint.textContent = card.classList.contains('flipped')
-    ? '⟳  Tap the card to see the front again'
-    : '⟳  Tap the card to reveal the reverse side';
+    ? '⟳ Tap the card to see the front again'
+    : '⟳ Tap the card to reveal the reverse side';
 
 }
 
-card.addEventListener('click', flipCard);
+card.addEventListener('click',flipCard);
 
-card.addEventListener('keydown', e => {
+card.addEventListener('keydown',function(e){
 
   if(e.key === 'Enter' || e.key === ' '){
-
     e.preventDefault();
     flipCard();
-
   }
 
 });
 
 
-/* SELECTABLE CARD THEMES */
+/* CARD THEME SELECTION */
 
-const tierOptions = document.querySelectorAll('.tier');
-const cardType = document.getElementById('cardType');
+const options = document.querySelectorAll('.tier');
+
 const cardLabel = document.getElementById('cardLabel');
+const cardType = document.getElementById('cardType');
 
-function selectCardTheme(option){
+const cardNames = {
+  premium:'PREMIUM',
+  world:'WORLD',
+  business:'BUSINESS'
+};
 
-  const selectedTheme = option.dataset.theme;
+function selectTheme(option){
 
-  /* Update selected tab */
+  const theme = option.dataset.theme;
 
-  tierOptions.forEach(tier => {
+  /* Update selected option */
 
-    tier.classList.remove('active');
-    tier.setAttribute('aria-pressed', 'false');
-
+  options.forEach(item => {
+    item.classList.remove('active');
+    item.setAttribute('aria-pressed','false');
   });
 
   option.classList.add('active');
-  option.setAttribute('aria-pressed', 'true');
+  option.setAttribute('aria-pressed','true');
 
-  /* Change card theme */
+  /* Remove old themes */
 
   card.classList.remove(
-    'premium',
-    'world',
-    'business'
+    'theme-premium',
+    'theme-world',
+    'theme-business'
   );
 
-  card.classList.add(selectedTheme);
+  /* Apply selected theme */
 
-  /* Update card title */
+  card.classList.add('theme-' + theme);
 
-  const names = {
-    premium: 'PREMIUM',
-    world: 'WORLD',
-    business: 'BUSINESS'
-  };
+  /* Update watermark and card title */
 
-  cardLabel.textContent = names[selectedTheme];
-  cardType.textContent = names[selectedTheme] + ' CARD';
+  cardLabel.textContent = cardNames[theme];
+  cardType.textContent = cardNames[theme] + ' CARD';
 
-  /* Return card to front when changing theme */
+  /* Reset flip to front */
 
   card.classList.remove('flipped');
 
   hint.textContent =
-    '⟳  Tap the card to reveal the reverse side';
+    '⟳ Tap the card to reveal the reverse side';
 
 }
 
-/* Mouse and touchscreen selection */
+/* CLICK AND KEYBOARD SUPPORT */
 
-tierOptions.forEach(option => {
+options.forEach(option => {
 
-  option.addEventListener('click', () => {
-
-    selectCardTheme(option);
-
+  option.addEventListener('click',function(){
+    selectTheme(option);
   });
 
-  option.addEventListener('keydown', e => {
+  option.addEventListener('keydown',function(e){
 
     if(e.key === 'Enter' || e.key === ' '){
-
       e.preventDefault();
-      selectCardTheme(option);
-
+      selectTheme(option);
     }
 
   });
