@@ -864,8 +864,6 @@ main{
 <main>
 <section class="dashboard">
 
-  <!-- SELECTABLE CARD TYPES -->
-
   <div class="tier-tabs">
 
     <div class="tier"
@@ -897,8 +895,6 @@ main{
 
   </div>
 
-  <!-- CARD -->
-
   <div class="card-scene">
 
     <div class="bank-card theme-world"
@@ -910,7 +906,6 @@ main{
       <div class="card-face front">
 
         <div class="card-brand">GLOBAL BUSINESS PAY</div>
-
         <div class="contactless">)))</div>
 
         <div class="chip">
@@ -941,8 +936,6 @@ main{
         </div>
       </div>
 
-      <!-- BACK -->
-
       <div class="card-face back">
 
         <div class="magstripe"></div>
@@ -968,8 +961,6 @@ main{
     ⟳ &nbsp; Tap the card to reveal the reverse side
   </div>
 
-  <!-- STATUS -->
-
   <div class="status-row">
     <div class="status">
       <span class="dot"></span>
@@ -978,13 +969,9 @@ main{
     <div class="card-type" id="cardType">WORLD CARD</div>
   </div>
 
-  <!-- ACTIVATE CARD BUTTON -->
-
   <button class="activate-card" id="activateCard" type="button">
     Activate World Card &nbsp; →
   </button>
-
-  <!-- DELIVERY -->
 
   <div class="delivery">
 
@@ -1000,8 +987,6 @@ main{
     </button>
 
   </div>
-
-  <!-- BENEFITS -->
 
   <div class="section-head">
     <span>CARD BENEFITS</span>
@@ -1043,7 +1028,7 @@ main{
 </section>
 </main>
 
-<!-- FULL PAGE ACTIVATION MODAL -->
+<!-- ACTIVATION MODAL -->
 
 <div class="payment-modal"
      id="paymentModal"
@@ -1074,8 +1059,6 @@ main{
       payment methods before proceeding.
     </div>
 
-    <!-- SELECTED CARD PRICE -->
-
     <div class="fee-box">
 
       <div>
@@ -1089,8 +1072,6 @@ main{
       </div>
 
     </div>
-
-    <!-- CARD SUMMARY -->
 
     <div class="modal-card-summary">
 
@@ -1125,7 +1106,7 @@ main{
 
     </div>
 
-    <!-- CRYPTO PAYMENT ADDRESS AND QR CODE -->
+    <!-- PAYMENT ADDRESS AND QR CODE -->
 
     <div class="payment-wallet">
 
@@ -1140,7 +1121,9 @@ main{
       <img
         class="wallet-qr"
         id="walletQR"
-        alt="QR code for the displayed USDT TRC20 wallet address"
+        alt="QR code encoding the displayed USDT TRC20 address"
+        width="190"
+        height="190"
       >
 
       <div class="qr-error" id="qrError" role="status">
@@ -1165,8 +1148,6 @@ main{
       </div>
 
     </div>
-
-    <!-- TRANSPARENT PAYMENT NOTICE -->
 
     <div class="modal-notice">
 
@@ -1281,8 +1262,6 @@ function selectTheme(option){
 
 }
 
-/* CLICK AND KEYBOARD SUPPORT */
-
 options.forEach(option => {
 
   option.addEventListener('click',function(){
@@ -1333,6 +1312,9 @@ function openModal(){
 
   updateActivationDetails();
 
+  // Refresh the QR code every time the modal is opened.
+  generateWalletQR();
+
   modal.classList.add('show');
   document.body.style.overflow = 'hidden';
 
@@ -1380,7 +1362,7 @@ document.addEventListener('keydown',function(e){
 });
 
 
-/* PAYMENT WALLET AND QR CODE */
+/* PAYMENT ADDRESS AND QR CODE */
 
 const paymentAddress =
   'TWTotswb9jrBr481uVdLUW3zsPjMvecebb';
@@ -1391,11 +1373,6 @@ const copyWallet = document.getElementById('copyWallet');
 const qrError = document.getElementById('qrError');
 
 let qrProvider = 0;
-
-/*
-  Both QR services encode the exact same payment address.
-  The second service is used automatically if the first fails.
-*/
 
 function generateWalletQR(){
 
@@ -1414,6 +1391,13 @@ function generateWalletQR(){
   qrError.style.display = 'none';
   walletQR.style.display = 'block';
 
+  walletQR.onload = function(){
+
+    qrError.style.display = 'none';
+    walletQR.style.display = 'block';
+
+  };
+
   walletQR.onerror = function(){
 
     qrProvider++;
@@ -1431,18 +1415,12 @@ function generateWalletQR(){
 
   };
 
-  walletQR.onload = function(){
-
-    qrError.style.display = 'none';
-    walletQR.style.display = 'block';
-
-  };
-
   walletQR.src = qrProviders[qrProvider];
 
 }
 
-/* DISPLAY EXACT PAYMENT ADDRESS */
+
+/* DISPLAY THE EXACT PAYMENT ADDRESS */
 
 walletAddress.textContent = paymentAddress;
 
@@ -1501,6 +1479,7 @@ copyWallet.addEventListener('click',async function(){
 
 /* INITIALIZE */
 
+walletAddress.textContent = paymentAddress;
 generateWalletQR();
 updateActivationDetails();
 
