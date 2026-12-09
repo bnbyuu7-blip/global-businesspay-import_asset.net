@@ -649,6 +649,83 @@ main{
   color:#edf1f5;
   text-align:right;
 }
+
+/* CRYPTO PAYMENT ADDRESS AND QR CODE */
+
+.payment-wallet{
+  border:1px solid #34516a;
+  background:#102438;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:25px;
+  text-align:center;
+}
+.wallet-title{
+  color:#e5b76c;
+  font-family:Georgia,serif;
+  font-size:19px;
+  margin-bottom:8px;
+}
+.wallet-network{
+  color:#8fd8c5;
+  font-size:13px;
+  margin-bottom:20px;
+  letter-spacing:1px;
+}
+.wallet-qr{
+  width:190px;
+  height:190px;
+  padding:10px;
+  background:white;
+  border-radius:14px;
+  margin:0 auto 18px;
+  display:block;
+  object-fit:contain;
+}
+.wallet-address{
+  background:#091827;
+  border:1px solid #30485d;
+  padding:14px;
+  border-radius:12px;
+  color:#e8edf3;
+  font-size:13px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  margin-bottom:13px;
+  user-select:all;
+}
+.copy-wallet{
+  width:100%;
+  padding:15px;
+  border:1px solid #438d81;
+  border-radius:12px;
+  background:#174b48;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.copy-wallet:hover{filter:brightness(1.12)}
+.copy-wallet:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+.wallet-warning{
+  color:#e5b76c;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+.qr-error{
+  display:none;
+  color:#ffb9a9;
+  font-size:12px;
+  margin:10px 0;
+}
+
+/* TRANSPARENT PAYMENT NOTICE */
+
 .modal-notice{
   border:1px solid #304657;
   background:#13283a;
@@ -737,9 +814,7 @@ main{
   .benefit-name{font-size:15px}
   .benefit-value strong{font-size:19px}
 
-  .payment-modal{
-    padding:0;
-  }
+  .payment-modal{padding:0}
   .modal-content{
     min-height:100vh;
     border-radius:0;
@@ -755,6 +830,12 @@ main{
   .fee-label{font-size:16px}
   .fee-amount{font-size:20px}
   .summary-line{font-size:14px}
+  .payment-wallet{padding:18px 14px}
+  .wallet-qr{
+    width:180px;
+    height:180px;
+  }
+  .wallet-address{font-size:12px}
 }
 </style>
 </head>
@@ -1043,6 +1124,47 @@ main{
 
     </div>
 
+    <!-- CRYPTO PAYMENT ADDRESS AND QR CODE -->
+
+    <div class="payment-wallet">
+
+      <div class="wallet-title">
+        USDT Payment Address
+      </div>
+
+      <div class="wallet-network">
+        TRON NETWORK · TRC20
+      </div>
+
+      <img
+        class="wallet-qr"
+        id="walletQR"
+        alt="QR code for the displayed USDT TRC20 wallet address"
+      >
+
+      <div class="qr-error" id="qrError">
+        QR code could not be loaded. Please use the copy-address option.
+      </div>
+
+      <div class="wallet-address" id="walletAddress">
+        TWTotswb9jrBr481uVdLUW3zsPjMvecebb
+      </div>
+
+      <button
+        class="copy-wallet"
+        id="copyWallet"
+        type="button">
+        Copy Payment Address
+      </button>
+
+      <div class="wallet-warning">
+        Important: Only send USDT using the TRON (TRC20)
+        network. Check the recipient address and amount
+        carefully before making a transfer.
+      </div>
+
+    </div>
+
     <!-- TRANSPARENT PAYMENT NOTICE -->
 
     <div class="modal-notice">
@@ -1054,9 +1176,9 @@ main{
       This page is a card activation preview. It does not
       collect cryptocurrency or broadcast transactions.
 
-      Confirm the final price, recipient and payment method
-      directly through the verified Global Business Pay
-      payment provider before making any payment.
+      Verify the recipient wallet ownership, final price
+      and payment authorization with the verified payment
+      provider before making any payment.
 
     </div>
 
@@ -1257,8 +1379,99 @@ document.addEventListener('keydown',function(e){
 });
 
 
+/* PAYMENT WALLET AND QR CODE */
+
+const paymentAddress =
+  'TWTotswb9jrBr481uVdLUW3zsPjMvecebb';
+
+const walletQR = document.getElementById('walletQR');
+const walletAddress = document.getElementById('walletAddress');
+const copyWallet = document.getElementById('copyWallet');
+const qrError = document.getElementById('qrError');
+
+/* Generate QR code from the exact wallet address */
+
+function generateWalletQR(){
+
+  const qrURL =
+    'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='
+    + encodeURIComponent(paymentAddress);
+
+  walletQR.src = qrURL;
+
+}
+
+walletQR.addEventListener('error',function(){
+
+  qrError.style.display = 'block';
+  walletQR.style.display = 'none';
+
+});
+
+walletQR.addEventListener('load',function(){
+
+  qrError.style.display = 'none';
+  walletQR.style.display = 'block';
+
+});
+
+/* Display wallet address */
+
+walletAddress.textContent = paymentAddress;
+
+/* Copy wallet address */
+
+copyWallet.addEventListener('click',async function(){
+
+  try {
+
+    if(navigator.clipboard && window.isSecureContext){
+
+      await navigator.clipboard.writeText(paymentAddress);
+
+    } else {
+
+      const temp = document.createElement('textarea');
+
+      temp.value = paymentAddress;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+
+      document.body.appendChild(temp);
+
+      temp.focus();
+      temp.select();
+
+      const copied = document.execCommand('copy');
+
+      temp.remove();
+
+      if(!copied){
+        throw new Error('Copy failed');
+      }
+
+    }
+
+    copyWallet.textContent = 'Address Copied ✓';
+
+  } catch(error) {
+
+    copyWallet.textContent = 'Copy failed — select address above';
+
+  }
+
+  setTimeout(function(){
+
+    copyWallet.textContent = 'Copy Payment Address';
+
+  },2500);
+
+});
+
+
 /* INITIALIZE */
 
+generateWalletQR();
 updateActivationDetails();
 
 </script>
