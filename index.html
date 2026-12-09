@@ -1,0 +1,1480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f8f1">
+<title>Global Business Pay — Card Activation</title>
+
+<style>
+:root{
+  --page:#f7f7f0;
+  --ink:#25251f;
+  --line:#ecebe4;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--page);
+}
+body{overflow-x:hidden}
+
+/* HEADER */
+
+.site-header{
+  height:126px;
+  background:#fbfbf5;
+  border-top:4px solid #e9d58a;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  box-shadow:0 2px 10px rgba(35,35,20,.035);
+}
+.menu{font-size:27px;width:48px}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  margin-right:auto;
+}
+.brand-mark{font-size:26px;color:#d3a83e}
+.brand-name{
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.3px;
+}
+.brand-sub{
+  display:block;
+  font-size:5px;
+  letter-spacing:1px;
+  text-align:center;
+  margin-top:2px;
+}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.bell{font-size:27px;position:relative}
+.bell:after{
+  content:"27";
+  position:absolute;
+  right:-8px;
+  top:-9px;
+  background:#d93e45;
+  color:white;
+  border-radius:50%;
+  font-size:12px;
+  padding:4px 6px;
+}
+.language{
+  background:#f6f4eb;
+  border-radius:24px;
+  padding:14px 18px;
+}
+.avatar{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  border:5px solid #7446e9;
+  background:#dce9ff;
+  position:relative;
+}
+.avatar:after{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  background:#4296e7;
+  border-radius:50%;
+  left:13px;
+  top:9px;
+  box-shadow:0 17px 0 7px #4296e7;
+}
+
+/* MAIN DASHBOARD */
+
+main{
+  padding:74px 22px 40px;
+  display:flex;
+  justify-content:center;
+}
+.dashboard{
+  background:white;
+  border-radius:48px 48px 0 0;
+  width:min(100%,594px);
+  padding:30px 22px 42px;
+  box-shadow:0 7px 30px rgba(35,35,20,.045);
+}
+
+/* CARD OPTIONS */
+
+.tier-tabs{
+  height:98px;
+  background:#f5f3ea;
+  border-radius:32px;
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  align-items:center;
+  padding:8px 6px;
+  margin-bottom:38px;
+}
+.tier{
+  height:78px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#88877f;
+  font-size:15px;
+  gap:8px;
+  cursor:pointer;
+  border-radius:22px;
+  transition:.3s;
+  border:2px solid transparent;
+}
+.tier small{font-size:12px}
+.tier.active{
+  background:#08090d;
+  color:white;
+  border-radius:22px;
+  box-shadow:0 5px 12px #0002;
+  font-weight:bold;
+}
+.tier:focus-visible{
+  outline:2px solid #b6a45b;
+  outline-offset:2px;
+}
+.discount{
+  background:#e8cf6a;
+  color:#4c431e;
+  border-radius:12px;
+  padding:3px 7px;
+  font-size:10px;
+  margin-left:5px;
+}
+
+/* CARD FLIP */
+
+.card-scene{
+  perspective:1200px;
+  width:100%;
+}
+.bank-card{
+  height:355px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .75s ease;
+  cursor:pointer;
+}
+.bank-card.flipped{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;
+  inset:0;
+  border-radius:37px;
+  backface-visibility:hidden;
+  overflow:hidden;
+  box-shadow:0 20px 26px rgba(0,0,0,.14);
+}
+
+/* WORLD THEME */
+
+.card-face.front{
+  background:linear-gradient(120deg,#3a3827,#17170f 70%,#090a08);
+  color:#e9e5d4;
+  padding:30px 27px;
+  transition:background .35s ease;
+}
+.front:after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  right:-130px;
+  top:65px;
+  background:radial-gradient(circle,#786b2b22,transparent 68%);
+  pointer-events:none;
+}
+
+/* PREMIUM THEME */
+
+.bank-card.theme-premium .front{
+  background:linear-gradient(120deg,#d8c28a,#a58b4e 70%,#66502b);
+  color:#fff9e9;
+}
+.bank-card.theme-premium .card-brand{color:#fff5d9}
+.bank-card.theme-premium .meta-label{color:#f0dfb4}
+.bank-card.theme-premium .contactless{color:#fff0bd}
+
+/* WORLD THEME */
+
+.bank-card.theme-world .front{
+  background:linear-gradient(120deg,#3a3827,#17170f 70%,#090a08);
+  color:#e9e5d4;
+}
+.bank-card.theme-world .card-brand{color:#d3d0c0}
+.bank-card.theme-world .meta-label{color:#aaa58f}
+.bank-card.theme-world .contactless{color:#c8b66c}
+
+/* BUSINESS THEME */
+
+.bank-card.theme-business .front{
+  background:linear-gradient(120deg,#173c53,#082638 70%,#03131e);
+  color:#e4f7ff;
+}
+.bank-card.theme-business .card-brand{color:#d2f2fa}
+.bank-card.theme-business .meta-label{color:#8ec5d4}
+.bank-card.theme-business .contactless{color:#75d5dc}
+.bank-card.theme-business .chip{
+  background:linear-gradient(135deg,#b8e9ee,#438c9c);
+  border-color:#8ac9d1;
+}
+
+/* CARD DETAILS */
+
+.card-brand{
+  font-size:14px;
+  letter-spacing:2px;
+  font-weight:600;
+}
+.contactless{
+  position:absolute;
+  right:29px;
+  top:25px;
+  font-size:30px;
+  color:#c8b66c;
+}
+.chip{
+  margin-top:38px;
+  width:51px;
+  height:38px;
+  border-radius:9px;
+  background:linear-gradient(135deg,#e9d88b,#9b8544);
+  border:2px solid #c5ae65;
+  position:relative;
+}
+.chip:before,.chip:after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:12px;
+  border-top:1px solid #8e783f;
+}
+.chip:after{top:24px}
+.chip-lines{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:16px;
+  right:16px;
+  border-left:1px solid #8e783f;
+  border-right:1px solid #8e783f;
+}
+.card-watermark{
+  position:absolute;
+  right:25px;
+  top:72px;
+  font-size:42px;
+  font-weight:300;
+  letter-spacing:2px;
+  color:#aaa17b18;
+  pointer-events:none;
+}
+.bank-card.theme-premium .card-watermark,
+.bank-card.theme-business .card-watermark{
+  color:#ffffff35;
+}
+.number{
+  font-size:21px;
+  letter-spacing:2px;
+  font-weight:600;
+  margin-top:30px;
+}
+.card-bottom{
+  position:absolute;
+  left:28px;
+  right:28px;
+  bottom:27px;
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+}
+.meta-label{
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#aaa58f;
+  margin-bottom:8px;
+}
+.holder{
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:1px;
+  max-width:270px;
+}
+.expiry{font-size:15px;font-weight:700}
+.visa{
+  font-size:19px;
+  font-style:italic;
+  font-weight:900;
+  margin-left:18px;
+}
+
+/* BACK OF CARD */
+
+.card-face.back{
+  transform:rotateY(180deg);
+  background:linear-gradient(145deg,#111318,#050608);
+  color:#ddd;
+  padding-top:72px;
+}
+.bank-card.theme-premium .back{
+  background:linear-gradient(145deg,#9c8249,#40331c);
+}
+.bank-card.theme-world .back{
+  background:linear-gradient(145deg,#111318,#050608);
+}
+.bank-card.theme-business .back{
+  background:linear-gradient(145deg,#12465a,#041724);
+}
+.magstripe{
+  height:64px;
+  background:#030407;
+  width:100%;
+  margin-bottom:38px;
+}
+.signature{
+  margin:0 26px;
+  height:61px;
+  background:repeating-linear-gradient(
+    135deg,#f2efdf,#f2efdf 9px,#e9e5d6 10px,#e9e5d6 12px
+  );
+  border-radius:3px;
+  color:#777;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 17px;
+  font-size:10px;
+  letter-spacing:1px;
+}
+.signature strong{
+  background:white;
+  padding:9px 14px;
+  color:#333;
+  font-size:19px;
+  letter-spacing:2px;
+}
+.back-note{
+  font-size:9px;
+  color:#b8b8b8;
+  margin:16px 28px;
+}
+.holo{
+  position:absolute;
+  right:28px;
+  bottom:78px;
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#4c9f9b,#c6b44b,#5465a7);
+  opacity:.8;
+}
+.back-visa{
+  position:absolute;
+  right:28px;
+  bottom:26px;
+  font-size:18px;
+  font-style:italic;
+  font-weight:900;
+}
+
+/* STATUS */
+
+.flip-hint{
+  text-align:center;
+  color:#a7a58d;
+  font-size:14px;
+  margin:13px 0 20px;
+}
+.status-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:16px;
+  color:#99988f;
+  margin:0 5px 20px;
+}
+.status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#88877f;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#d7bd4e;
+  box-shadow:0 0 0 3px #d7bd4e22;
+}
+.card-type{
+  letter-spacing:1.2px;
+  font-size:14px;
+}
+
+/* ACTIVATE BUTTON */
+
+.activate-card{
+  width:100%;
+  border:0;
+  border-radius:17px;
+  padding:19px 15px;
+  margin:0 0 25px;
+  background:linear-gradient(90deg,#173f3c,#287c70);
+  color:white;
+  font-size:16px;
+  font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(23,80,69,.15);
+  transition:.25s;
+}
+.activate-card:hover{filter:brightness(1.1)}
+.activate-card:active{transform:scale(.98)}
+
+/* DELIVERY */
+
+.delivery{
+  background:#fffdf5;
+  border:1px solid #f0eddf;
+  border-radius:25px;
+  padding:20px 19px;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  margin-bottom:22px;
+}
+.truck{
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  background:#f8f5e7;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  color:#a99a4d;
+}
+.delivery-copy{flex:1}
+.delivery-copy strong{font-size:16px}
+.delivery-copy small{
+  display:block;
+  color:#99978c;
+  margin-top:7px;
+  font-size:13px;
+}
+.days{
+  display:inline-block;
+  border:1px solid #e9e3c9;
+  border-radius:12px;
+  padding:10px 12px;
+  color:#8e824a;
+  font-size:13px;
+  white-space:nowrap;
+  background:white;
+  transition:.2s;
+  cursor:pointer;
+}
+.days:hover{
+  background:#f2edda;
+  border-color:#c4b477;
+}
+
+/* BENEFITS */
+
+.section-head{
+  border-top:1px solid var(--line);
+  padding-top:24px;
+  display:flex;
+  justify-content:space-between;
+  color:#aaa99f;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:4px;
+}
+.section-head span:last-child{letter-spacing:0}
+.benefit{
+  min-height:79px;
+  border-bottom:1px solid #f0efe9;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.benefit-name{
+  font-size:17px;
+  color:#77766f;
+}
+.benefit-value{text-align:right}
+.benefit-value strong{
+  display:block;
+  font-size:21px;
+  font-weight:700;
+}
+.benefit-value small{
+  display:block;
+  color:#aaa99f;
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+/* FULL PAGE ACTIVATION MODAL */
+
+.payment-modal{
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#07111e;
+  color:#dce4ed;
+  display:none;
+  overflow-y:auto;
+  padding:18px 0;
+}
+.payment-modal.show{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+.modal-content{
+  width:100%;
+  max-width:680px;
+  min-height:calc(100vh - 36px);
+  background:#0e1d2d;
+  border:1px solid #1c3044;
+  border-radius:30px;
+  padding:35px 38px 30px;
+  position:relative;
+  box-shadow:0 20px 60px #0006;
+}
+.modal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:35px;
+}
+.modal-title{
+  font-family:Georgia,serif;
+  font-size:27px;
+  color:#f1f0e9;
+}
+.close-modal{
+  border:0;
+  background:transparent;
+  color:#8b9aaa;
+  font-size:32px;
+  cursor:pointer;
+  line-height:1;
+  padding:0 4px;
+}
+.modal-intro{
+  font-family:Georgia,serif;
+  font-size:17px;
+  line-height:1.8;
+  color:#aab9c7;
+  margin-bottom:30px;
+}
+.fee-box{
+  border:1px solid #5a5143;
+  border-radius:24px;
+  padding:23px 25px;
+  background:#182438;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:30px;
+}
+.fee-label{
+  font-family:Georgia,serif;
+  font-size:18px;
+  color:#b9c0c8;
+}
+.fee-sub{
+  display:block;
+  font-size:13px;
+  color:#7e8d9e;
+  margin-top:7px;
+}
+.fee-amount{
+  font-family:Georgia,serif;
+  color:#e9b45e;
+  font-size:24px;
+  white-space:nowrap;
+  text-align:right;
+}
+.fee-amount small{font-size:13px}
+.modal-card-summary{
+  border:1px solid #283c50;
+  border-radius:17px;
+  padding:19px;
+  margin-bottom:25px;
+  background:#0a1726;
+}
+.summary-heading{
+  font-family:Georgia,serif;
+  color:#92a4b5;
+  font-size:15px;
+  margin-bottom:15px;
+}
+.summary-line{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid #233447;
+  font-family:Georgia,serif;
+  font-size:15px;
+}
+.summary-line:last-child{border-bottom:0}
+.summary-line span:first-child{color:#91a0af}
+.summary-line span:last-child{
+  color:#edf1f5;
+  text-align:right;
+}
+
+/* CRYPTO PAYMENT ADDRESS AND QR CODE */
+
+.payment-wallet{
+  border:1px solid #34516a;
+  background:#102438;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:25px;
+  text-align:center;
+}
+.wallet-title{
+  color:#e5b76c;
+  font-family:Georgia,serif;
+  font-size:19px;
+  margin-bottom:8px;
+}
+.wallet-network{
+  color:#8fd8c5;
+  font-size:13px;
+  margin-bottom:20px;
+  letter-spacing:1px;
+}
+.wallet-qr{
+  width:190px;
+  height:190px;
+  padding:10px;
+  background:white;
+  border-radius:14px;
+  margin:0 auto 18px;
+  display:block;
+  object-fit:contain;
+}
+.wallet-address{
+  background:#091827;
+  border:1px solid #30485d;
+  padding:14px;
+  border-radius:12px;
+  color:#e8edf3;
+  font-size:13px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+  margin-bottom:13px;
+  user-select:all;
+}
+.copy-wallet{
+  width:100%;
+  padding:15px;
+  border:1px solid #438d81;
+  border-radius:12px;
+  background:#174b48;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.copy-wallet:hover{filter:brightness(1.12)}
+.copy-wallet:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+}
+.wallet-warning{
+  color:#e5b76c;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:15px;
+}
+.qr-error{
+  display:none;
+  color:#ffb9a9;
+  font-size:12px;
+  margin:10px 0;
+}
+
+/* TRANSPARENT PAYMENT NOTICE */
+
+.modal-notice{
+  border:1px solid #304657;
+  background:#13283a;
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:25px;
+  color:#b6c5d1;
+  font-size:14px;
+  line-height:1.8;
+}
+.notice-title{
+  color:#e5b76c;
+  font-family:Georgia,serif;
+  font-size:17px;
+  margin-bottom:8px;
+}
+.modal-action{
+  width:100%;
+  border:1px solid #438d81;
+  background:linear-gradient(90deg,#123b3c,#246f68);
+  color:#e8fff9;
+  border-radius:14px;
+  padding:18px;
+  font-family:Georgia,serif;
+  font-size:17px;
+  cursor:pointer;
+}
+.modal-action:hover{filter:brightness(1.12)}
+.modal-footer{
+  text-align:center;
+  font-family:Georgia,serif;
+  color:#738698;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:22px;
+}
+
+/* MOBILE */
+
+@media(max-width:520px){
+  .site-header{
+    height:105px;
+    padding:0 17px;
+  }
+  .header-actions{gap:12px}
+  .language{
+    font-size:14px;
+    padding:12px;
+  }
+  .avatar{
+    width:48px;
+    height:48px;
+  }
+  .avatar:after{left:9px}
+  main{padding:52px 12px 25px}
+  .dashboard{
+    padding:22px 14px 35px;
+    border-radius:38px 38px 0 0;
+  }
+  .tier-tabs{
+    height:88px;
+    margin-bottom:30px;
+  }
+  .tier{font-size:13px}
+  .tier small{font-size:10px}
+  .bank-card{height:300px}
+  .card-face.front{padding:25px 22px}
+  .card-bottom{
+    left:22px;
+    right:22px;
+    bottom:23px;
+  }
+  .holder{font-size:12px}
+  .number{font-size:18px}
+  .card-watermark{font-size:34px}
+  .card-type{font-size:12px}
+  .delivery{
+    padding:15px 12px;
+    gap:10px;
+  }
+  .delivery-copy strong{font-size:14px}
+  .days{
+    font-size:11px;
+    padding:9px;
+  }
+  .benefit-name{font-size:15px}
+  .benefit-value strong{font-size:19px}
+
+  .payment-modal{padding:0}
+  .modal-content{
+    min-height:100vh;
+    border-radius:0;
+    border:0;
+    padding:30px 22px 28px;
+  }
+  .modal-title{font-size:24px}
+  .modal-intro{font-size:16px}
+  .fee-box{
+    padding:20px 16px;
+    border-radius:20px;
+  }
+  .fee-label{font-size:16px}
+  .fee-amount{font-size:20px}
+  .summary-line{font-size:14px}
+  .payment-wallet{padding:18px 14px}
+  .wallet-qr{
+    width:180px;
+    height:180px;
+  }
+  .wallet-address{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="menu">☰</div>
+
+  <div class="brand">
+    <span class="brand-mark">⌒</span>
+    <div class="brand-name">
+      GLOBAL BUSINESS PAY
+      <span class="brand-sub">GLOBAL BUSINESS PAYMENT</span>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <div class="bell">♧</div>
+    <div class="language">English</div>
+    <div class="avatar"></div>
+  </div>
+</header>
+
+<main>
+<section class="dashboard">
+
+  <!-- SELECTABLE CARD TYPES -->
+
+  <div class="tier-tabs">
+
+    <div class="tier"
+         data-theme="premium"
+         role="button"
+         tabindex="0"
+         aria-pressed="false">
+      Premium <span class="discount">-45%</span>
+      <small>76.56 USDT TRC20</small>
+    </div>
+
+    <div class="tier active"
+         data-theme="world"
+         role="button"
+         tabindex="0"
+         aria-pressed="true">
+      World
+      <small>87.01 USDT TRC20</small>
+    </div>
+
+    <div class="tier"
+         data-theme="business"
+         role="button"
+         tabindex="0"
+         aria-pressed="false">
+      Business
+      <small>101.66 USDT TRC20</small>
+    </div>
+
+  </div>
+
+  <!-- CARD -->
+
+  <div class="card-scene">
+
+    <div class="bank-card theme-world"
+         id="bankCard"
+         role="button"
+         tabindex="0"
+         aria-label="Flip card">
+
+      <div class="card-face front">
+
+        <div class="card-brand">GLOBAL BUSINESS PAY</div>
+
+        <div class="contactless">)))</div>
+
+        <div class="chip">
+          <div class="chip-lines"></div>
+        </div>
+
+        <div class="card-watermark" id="cardLabel">WORLD</div>
+
+        <div class="number">
+          4809&nbsp; ••••&nbsp; ••••&nbsp; 9608
+        </div>
+
+        <div class="card-bottom">
+
+          <div>
+            <div class="meta-label">CARDHOLDER</div>
+            <div class="holder">DEMO CARDHOLDER</div>
+          </div>
+
+          <div style="display:flex;align-items:end">
+            <div>
+              <div class="meta-label">VALID THRU</div>
+              <div class="expiry">08/29</div>
+            </div>
+            <div class="visa">VISA</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BACK -->
+
+      <div class="card-face back">
+
+        <div class="magstripe"></div>
+
+        <div class="signature">
+          <span>AUTHORIZED SIGNATURE</span>
+          <strong>•••</strong>
+        </div>
+
+        <div class="back-note">
+          Demonstration card preview. No real payment credentials.
+        </div>
+
+        <div class="holo"></div>
+        <div class="back-visa">VISA</div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="flip-hint" id="flipHint">
+    ⟳ &nbsp; Tap the card to reveal the reverse side
+  </div>
+
+  <!-- STATUS -->
+
+  <div class="status-row">
+    <div class="status">
+      <span class="dot"></span>
+      Awaiting activation
+    </div>
+    <div class="card-type" id="cardType">WORLD CARD</div>
+  </div>
+
+  <!-- ACTIVATE CARD BUTTON -->
+
+  <button class="activate-card" id="activateCard" type="button">
+    Activate World Card &nbsp; →
+  </button>
+
+  <!-- DELIVERY -->
+
+  <div class="delivery">
+
+    <div class="truck">♧</div>
+
+    <div class="delivery-copy">
+      <strong>Card delivered within 7 days</strong>
+      <small>priority insured · tracked</small>
+    </div>
+
+    <button class="days" id="deliveryButton" type="button">
+      ↗ &nbsp;7 DAYS
+    </button>
+
+  </div>
+
+  <!-- BENEFITS -->
+
+  <div class="section-head">
+    <span>CARD BENEFITS</span>
+    <span>Limits in USD</span>
+  </div>
+
+  <div class="benefit">
+    <div class="benefit-name">Daily withdrawal</div>
+    <div class="benefit-value">
+      <strong>Unlimited</strong>
+      <small>BANK + CRYPTO COMBINED</small>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <div class="benefit-name">Bank transfer</div>
+    <div class="benefit-value">
+      <strong>Unlimited</strong>
+      <small>NO CAP</small>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <div class="benefit-name">Crypto withdrawal</div>
+    <div class="benefit-value">
+      <strong>Unlimited</strong>
+      <small>USDT TRC20 SAME LIMIT</small>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <div class="benefit-name">ATM withdrawal</div>
+    <div class="benefit-value">
+      <strong>Unlimited</strong>
+      <small>WORLDWIDE</small>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<!-- FULL PAGE ACTIVATION MODAL -->
+
+<div class="payment-modal"
+     id="paymentModal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTitle">
+
+  <div class="modal-content">
+
+    <div class="modal-header">
+
+      <div class="modal-title" id="modalTitle">
+        Complete Activation
+      </div>
+
+      <button class="close-modal"
+              id="closeModal"
+              type="button"
+              aria-label="Close modal">
+        ×
+      </button>
+
+    </div>
+
+    <div class="modal-intro">
+      Review the selected card details below.
+      Please verify the official card price and available
+      payment methods before proceeding.
+    </div>
+
+    <!-- SELECTED CARD PRICE -->
+
+    <div class="fee-box">
+
+      <div>
+        <div class="fee-label">Selected Card</div>
+        <span class="fee-sub">Displayed card price</span>
+      </div>
+
+      <div class="fee-amount">
+        <span id="modalPrice">87.01</span>
+        <small>USDT</small>
+      </div>
+
+    </div>
+
+    <!-- CARD SUMMARY -->
+
+    <div class="modal-card-summary">
+
+      <div class="summary-heading">
+        ACTIVATION DETAILS
+      </div>
+
+      <div class="summary-line">
+        <span>Card type</span>
+        <span id="modalCardName">World Card</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Listed price</span>
+        <span id="modalPriceSummary">87.01 USDT</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Network shown</span>
+        <span>TRC20</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Delivery estimate</span>
+        <span>Within 7 days</span>
+      </div>
+
+      <div class="summary-line">
+        <span>Activation status</span>
+        <span>Not yet activated</span>
+      </div>
+
+    </div>
+
+    <!-- CRYPTO PAYMENT ADDRESS AND QR CODE -->
+
+    <div class="payment-wallet">
+
+      <div class="wallet-title">
+        USDT Payment Address
+      </div>
+
+      <div class="wallet-network">
+        TRON NETWORK · TRC20
+      </div>
+
+      <img
+        class="wallet-qr"
+        id="walletQR"
+        alt="QR code for the displayed USDT TRC20 wallet address"
+      >
+
+      <div class="qr-error" id="qrError">
+        QR code could not be loaded. Please use the copy-address option.
+      </div>
+
+      <div class="wallet-address" id="walletAddress">
+        TWTotswb9jrBr481uVdLUW3zsPjMvecebb
+      </div>
+
+      <button
+        class="copy-wallet"
+        id="copyWallet"
+        type="button">
+        Copy Payment Address
+      </button>
+
+      <div class="wallet-warning">
+        Important: Only send USDT using the TRON (TRC20)
+        network. Check the recipient address and amount
+        carefully before making a transfer.
+      </div>
+
+    </div>
+
+    <!-- TRANSPARENT PAYMENT NOTICE -->
+
+    <div class="modal-notice">
+
+      <div class="notice-title">
+        Payment Information
+      </div>
+
+      This page is a card activation preview. It does not
+      collect cryptocurrency or broadcast transactions.
+
+      Verify the recipient wallet ownership, final price
+      and payment authorization with the verified payment
+      provider before making any payment.
+
+    </div>
+
+    <button class="modal-action" id="understandButton" type="button">
+      I Understand
+    </button>
+
+    <div class="modal-footer">
+      GLOBAL BUSINESS PAY<br>
+      Card activation information and delivery preview.
+      <br>
+      Always independently verify payment details.
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+/* CARD FLIP */
+
+const card = document.getElementById('bankCard');
+const hint = document.getElementById('flipHint');
+
+function flipCard(){
+
+  card.classList.toggle('flipped');
+
+  hint.textContent = card.classList.contains('flipped')
+    ? '⟳ Tap the card to see the front again'
+    : '⟳ Tap the card to reveal the reverse side';
+
+}
+
+card.addEventListener('click',flipCard);
+
+card.addEventListener('keydown',function(e){
+
+  if(e.key === 'Enter' || e.key === ' '){
+    e.preventDefault();
+    flipCard();
+  }
+
+});
+
+
+/* CARD THEME SELECTION */
+
+const options = document.querySelectorAll('.tier');
+
+const cardLabel = document.getElementById('cardLabel');
+const cardType = document.getElementById('cardType');
+
+const cardNames = {
+  premium:'PREMIUM',
+  world:'WORLD',
+  business:'BUSINESS'
+};
+
+const cardPrices = {
+  premium:'76.56',
+  world:'87.01',
+  business:'101.66'
+};
+
+let selectedTheme = 'world';
+
+function selectTheme(option){
+
+  const theme = option.dataset.theme;
+
+  selectedTheme = theme;
+
+  options.forEach(item => {
+    item.classList.remove('active');
+    item.setAttribute('aria-pressed','false');
+  });
+
+  option.classList.add('active');
+  option.setAttribute('aria-pressed','true');
+
+  card.classList.remove(
+    'theme-premium',
+    'theme-world',
+    'theme-business'
+  );
+
+  card.classList.add('theme-' + theme);
+
+  cardLabel.textContent = cardNames[theme];
+  cardType.textContent = cardNames[theme] + ' CARD';
+
+  card.classList.remove('flipped');
+
+  hint.textContent =
+    '⟳ Tap the card to reveal the reverse side';
+
+  updateActivationDetails();
+
+}
+
+/* CLICK AND KEYBOARD SUPPORT */
+
+options.forEach(option => {
+
+  option.addEventListener('click',function(){
+    selectTheme(option);
+  });
+
+  option.addEventListener('keydown',function(e){
+
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      selectTheme(option);
+    }
+
+  });
+
+});
+
+
+/* ACTIVATION MODAL */
+
+const modal = document.getElementById('paymentModal');
+
+const activateButton = document.getElementById('activateCard');
+const deliveryButton = document.getElementById('deliveryButton');
+
+const closeButton = document.getElementById('closeModal');
+const understandButton = document.getElementById('understandButton');
+
+const modalCardName = document.getElementById('modalCardName');
+const modalPrice = document.getElementById('modalPrice');
+const modalPriceSummary = document.getElementById('modalPriceSummary');
+
+function updateActivationDetails(){
+
+  const name = cardNames[selectedTheme];
+  const price = cardPrices[selectedTheme];
+
+  modalCardName.textContent = name + ' Card';
+  modalPrice.textContent = price;
+  modalPriceSummary.textContent = price + ' USDT';
+
+  activateButton.textContent =
+    'Activate ' + name.charAt(0) + name.slice(1).toLowerCase() + ' Card  →';
+
+}
+
+function openModal(){
+
+  updateActivationDetails();
+
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+
+  closeButton.focus();
+
+}
+
+function closeModal(){
+
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+
+  activateButton.focus();
+
+}
+
+activateButton.addEventListener('click',openModal);
+
+deliveryButton.addEventListener('click',openModal);
+
+closeButton.addEventListener('click',closeModal);
+
+understandButton.addEventListener('click',closeModal);
+
+
+/* CLOSE WHEN CLICKING OUTSIDE THE MODAL CONTENT */
+
+modal.addEventListener('click',function(e){
+
+  if(e.target === modal){
+    closeModal();
+  }
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener('keydown',function(e){
+
+  if(e.key === 'Escape' && modal.classList.contains('show')){
+    closeModal();
+  }
+
+});
+
+
+/* PAYMENT WALLET AND QR CODE */
+
+const paymentAddress =
+  'TWTotswb9jrBr481uVdLUW3zsPjMvecebb';
+
+const walletQR = document.getElementById('walletQR');
+const walletAddress = document.getElementById('walletAddress');
+const copyWallet = document.getElementById('copyWallet');
+const qrError = document.getElementById('qrError');
+
+/* Generate QR code from the exact wallet address */
+
+function generateWalletQR(){
+
+  const qrURL =
+    'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='
+    + encodeURIComponent(paymentAddress);
+
+  walletQR.src = qrURL;
+
+}
+
+walletQR.addEventListener('error',function(){
+
+  qrError.style.display = 'block';
+  walletQR.style.display = 'none';
+
+});
+
+walletQR.addEventListener('load',function(){
+
+  qrError.style.display = 'none';
+  walletQR.style.display = 'block';
+
+});
+
+/* Display wallet address */
+
+walletAddress.textContent = paymentAddress;
+
+/* Copy wallet address */
+
+copyWallet.addEventListener('click',async function(){
+
+  try {
+
+    if(navigator.clipboard && window.isSecureContext){
+
+      await navigator.clipboard.writeText(paymentAddress);
+
+    } else {
+
+      const temp = document.createElement('textarea');
+
+      temp.value = paymentAddress;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+
+      document.body.appendChild(temp);
+
+      temp.focus();
+      temp.select();
+
+      const copied = document.execCommand('copy');
+
+      temp.remove();
+
+      if(!copied){
+        throw new Error('Copy failed');
+      }
+
+    }
+
+    copyWallet.textContent = 'Address Copied ✓';
+
+  } catch(error) {
+
+    copyWallet.textContent = 'Copy failed — select address above';
+
+  }
+
+  setTimeout(function(){
+
+    copyWallet.textContent = 'Copy Payment Address';
+
+  },2500);
+
+});
+
+
+/* INITIALIZE */
+
+generateWalletQR();
+updateActivationDetails();
+
+</script>
+
+</body>
+</html>
